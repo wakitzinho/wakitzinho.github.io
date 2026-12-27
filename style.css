@@ -1,0 +1,37 @@
+/* The whole look lives in this file.
+   Change a number or colour here, save, refresh the browser. That's it. */
+
+body {
+  font-family: system-ui, sans-serif; /* no web font download, just the OS font */
+  line-height: 1.6;                    /* spacing between lines */
+  color: #111;
+  /* Wallpaper: drop an image into this folder named exactly wallpaper.jpg
+     (wallpaper.png / wallpaper.webp also work if you change the name below).
+     #fff is the fallback colour shown until the image exists.
+     center / cover = fill the screen, cropped, no repeating tiles.
+     fixed = it stays put while the page scrolls. */
+  background: #fff url("wallpaper.jpg") center / cover no-repeat fixed;
+  margin: 0;
+}
+
+main {
+  max-width: 38rem;       /* narrow column = the minimal look; try 32rem or 45rem */
+  margin: 4rem auto;      /* top space, then auto left/right centres the column */
+  padding: 1rem;
+  /* Translucent backing so text stays readable over any wallpaper.
+     Raise 0.72 toward 1 for a plainer page, lower it to show more image. */
+  background: rgba(255, 255, 255, 0.72);
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+a {
+  color: inherit;         /* same colour as the text, not default blue */
+}
+
+a:hover {
+  opacity: 0.6;
+}
