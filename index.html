@@ -71,8 +71,22 @@
   </section>
 
   <section class="other-stuff">
-    <p>𝐓𝐞𝐥𝐥𝐢𝐧𝐠 𝐭𝐡𝐞 𝐭𝐫𝐮𝐭𝐡 𝐢𝐬 𝐜𝐫𝐚𝐳𝐲 𝐢𝐧 𝐚 𝐰𝐨𝐫𝐥𝐝 𝐟𝐮𝐥𝐥 𝐨𝐟 𝐥𝐢𝐞𝐬 - 𝐊𝐚𝐧𝐲𝐞 𝐖𝐞𝐬𝐭</p>
+    <p id="random-quote"></p>
+    <script>
+      fetch("quotes.txt")
+        .then(response => {
+          if (!response.ok) throw new Error("Could not load quotes.txt: " + response.status);
+          return response.text();
+        })
+        .then(text => {
+          const quotes = text.split("\n").map(q => q.trim()).filter(Boolean);
+          if (quotes.length === 0) return;
 
+          const index = Math.floor(Math.random() * quotes.length);
+          document.getElementById("random-quote").textContent = quotes[index];
+        })
+        .catch(error => console.error(error));
+    </script>
   </section>
 </body>
 </html>
