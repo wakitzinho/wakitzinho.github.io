@@ -47,14 +47,26 @@ main {
 
 .projects {
   display: flex;
-  align-items: center;
+  flex-direction: column;   /* one project per row */
   gap: 1rem;
   padding: 0;
   list-style: none;
 }
 
-.projects h3 {
+.project {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project a {
+  flex-shrink: 0;          /* keep the picture its full size */
+}
+
+.project h3 {
   margin: 0;
+  flex: 1;
+  min-width: 0;            /* allow the text to wrap beside the image */
 }
 
 a {
