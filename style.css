@@ -101,7 +101,7 @@ a:hover {
 
 .other-stuff {
   max-width: 38rem;          /* matches main */
-  margin: 0 auto 4rem;       /* centred, big space after the last box */
+  margin: 0 auto 1rem;       /* same gap below as main, before the banners */
   padding: 1rem;
   background: rgba(0, 0, 0, 1); /* matches main */
   display: flex;
