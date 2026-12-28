@@ -4,7 +4,7 @@
 body {
   font-family: system-ui, sans-serif; /* no web font download, just the OS font */
   line-height: 1.6;                    /* spacing between lines */
-  color: #111;
+  color: #ffffff;
   /* Wallpaper: drop an image into this folder named exactly wallpaper.jpg
      (wallpaper.png / wallpaper.webp also work if you change the name below).
      #fff is the fallback colour shown until the image exists.
@@ -16,16 +16,45 @@ body {
 
 main {
   max-width: 38rem;       /* narrow column = the minimal look; try 32rem or 45rem */
-  margin: 4rem auto;      /* top space, then auto left/right centres the column */
+  margin: 1rem auto;       /* small gap above/below; .banners ends the page now */
   padding: 1rem;
   /* Translucent backing so text stays readable over any wallpaper.
      Raise 0.72 toward 1 for a plainer page, lower it to show more image. */
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(0, 0, 0, 1);
 }
 
-h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
+/* ASCII art gets its own wide box at the top, OUTSIDE main's narrow column,
+   so it isn't squished to 38rem. */
+.ascii-box {
+  max-width: 56rem;          /* wider than main on purpose */
+  margin: 2rem auto 0;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 1); /* matches main */
+  overflow-x: auto;          /* on very narrow screens it scrolls instead of squishing */
+}
+
+.ascii-box pre {
+  /* <pre> is what preserves the art's spaces and line breaks — normal HTML
+     would collapse them. Monospace = every character the same width. */
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  /* Scales with the viewport so ~80 characters fit across, capped at 18px. */
+  font-size: clamp(5px, 1.9vw, 18px);
+  line-height: 1.15;
+  white-space: pre;          /* never wrap an ascii line */
+  width: fit-content;        /* shrink-wrap to the art... */
+  margin: 0 auto;            /* ...then centre that box in .ascii-box */
+}
+
+.projects {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.projects h3 {
+  margin: 0;
 }
 
 a {
@@ -34,4 +63,37 @@ a {
 
 a:hover {
   opacity: 0.6;
+}
+
+/* Banner box: same width as main, sitting under it.
+   flex + wrap = lay banners left-to-right, and when a row is full the next
+   ones automatically continue on the row below. */
+.banners {
+  max-width: 38rem;          /* matches main */
+  margin: 0 auto 4rem;       /* centred, big space after the last box */
+  padding: 1rem;
+  background: rgba(0, 0, 0, 1); /* matches main */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;               /* 8px between banners */
+  justify-content: center;   /* change to flex-start for left-aligned rows */
+}
+
+.banners img {
+  width: 88px;               /* native 88x31 button size — small is correct here,
+                                not a thumbnail that needs enlarging */
+  height: 31px;
+  flex-shrink: 0;            /* never squish a banner; wrap to the next row instead */
+  image-rendering: pixelated; /* keeps pixel-art banners crisp if you ever scale up */
+}
+
+.other-stuff {
+  max-width: 38rem;          /* matches main */
+  margin: 0 auto 4rem;       /* centred, big space after the last box */
+  padding: 1rem;
+  background: rgba(0, 0, 0, 1); /* matches main */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;               /* 8px between banners */
+  justify-content: center;   /* change to flex-start for left-aligned rows */
 }
